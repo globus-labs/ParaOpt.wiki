@@ -1,0 +1,1 @@
+Since the job is scheduled and submitted by Parsl, we need to create corresponding configuration for Parsl. The Parsl configuration are included in paropt/runner/parsl/config.py.
