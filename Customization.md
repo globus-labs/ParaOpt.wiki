@@ -1,0 +1,1 @@
+ParaOpt supports customization. For more information about customization, please visit corresponding page. For example, to get help on customizing objective function, please go to page for objective function.
