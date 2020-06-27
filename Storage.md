@@ -1,0 +1,1 @@
+To persist the results after running trials we need storage. Right now we support any database that SQLAlchemy can use. We could save the result locally or in AWSRDS for example.
