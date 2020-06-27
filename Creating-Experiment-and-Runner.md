@@ -1,6 +1,7 @@
 There are several parts to create a Runner:
 * `command_template_string`(optional: `setup_template_string` and `finish_template_string`)
 * `compute`
+* `parameters`
 * `experiment_inst`
 * `storage`
 * `optimizer`
@@ -17,7 +18,7 @@ sleep ${myParamB}
 sleep ${myParamC}
 """
 ```
-We could also run some other things such as a python script.
+Here we have three parameters to change, which corresponds to the parameters part. We could also run some other things such as a python script.
 For the optional part, `setup_template_string` and `finish_template_string` will run before and after command_template_string separately. An example for `setup_template_string`:
 ```python
 setup_template_string = """
@@ -42,3 +43,14 @@ AWS_compute = EC2Compute(instance_family='c5', instance_model='c5.2xlarge', ami=
 # run locally
 LOCAL_compute = LocalCompute(max_threads=8)
 ```
+
+#### parameters
+Since we use three parameters in the command_template_string, we need to specify three parameters and their attributes:
+```python
+parameters = [
+        Parameter(name="myParam", type=PARAMETER_TYPE_INT, minimum=5, maximum=10),
+        Parameter(name="myParamB", type=PARAMETER_TYPE_FLOAT, minimum=3, maximum=5),
+        Parameter(name="myParamC", type=PARAMETER_TYPE_INT, minimum=3, maximum=5)
+        ]
+```
+Here the name should correspond to the name in command_template_String. The type of parameter is specified by `type`, and the bound of parameters are set by `minimum` and `maximum`.
