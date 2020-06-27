@@ -9,20 +9,35 @@ To make this process clear, we optimize running time for an example.
 
 #### command_template_string
 This is the command template for the experiment. By substituting the value of parameter, we create a script for one trial. A simple example for changing running time is
-```bash
-#!/bin/bash
+```python
+command_template_string = """
+#! /bin/bash
 sleep ${myParam}
 sleep ${myParamB}
 sleep ${myParamC}
+"""
 ```
 We could also run some other things such as a python script.
 For the optional part, `setup_template_string` and `finish_template_string` will run before and after command_template_string separately. An example for `setup_template_string`:
-```bash
+```python
+setup_template_string = """
 conda activate paropt
+"""
 ```
 and for `finish_template_string`:
+```python
+finish_template_string = """
 conda deactivate
 """
 ```
 
 #### compute
+```python
+PBS_compute = PBSProCompute(cpus_per_node=1, walltime='1:00:00', scheduler_options='#PBS -P 11001079\n#PBS -l select=1:mem=1G\n#PBS -N PBSPro_paraopt_test', worker_init='module load openmpi\nsource activate paropt')
+
+# run on AWS (need a server to run paraopt_service, and submit experiment via paropat_sdk)
+AWS_compute = EC2Compute(instance_family='c5', instance_model='c5.2xlarge', ami='XXXXXXX')
+
+# run locally
+LOCAL_compute = LocalCompute(max_threads=8)
+```
