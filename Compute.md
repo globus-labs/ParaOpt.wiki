@@ -1,5 +1,33 @@
 Compute contains information about the computing resource. The attributes include:
+* id
+* type
 
+There are different types of compute, including
+* EC2Compute
+* LocalCompute
+* PBSProCompute
+
+#### EC2Compute
+EC2Compute is used to run trial on AWS. It also includes
+* instance_family
+* instance_model
+* ami
+to specify the details. Also, if using AWS, other environment variables are necessary. It's much easier to use paropt-service and paropt-service-sdk to submit jobs using AWS.
+
+#### LocalCompute
+LocalCompute uses local computing resources. It has
+* max_threads
+to specify the maximum number of threads to use.
+
+#### PBSProCompute
+PBSProCompute is used to run trial on HPC using PBSPro for job scheduling. It includes
+* cpus_per_node
+* walltime
+* scheduler_options
+* worker_init
+to manage the computing resource.
+
+For each compute type, we create a configuration in `paropt/runner/parsl/config.py`, so that we could translate the information to the format that Parsl needs.
 
 ### Customizing Compute
-Parsl_config in `paropt/runner/parsl/config.py`.
+Create a compute and create Parsl_config in `paropt/runner/parsl/config.py`.
