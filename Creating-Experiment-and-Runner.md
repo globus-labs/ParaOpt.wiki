@@ -32,11 +32,12 @@ conda deactivate
 ```
 
 #### compute
+We have three different types of computing resource. Here are examples for each of the three types:
 ```python
-PBS_compute = PBSProCompute(cpus_per_node=1, walltime='1:00:00', scheduler_options='#PBS -P 11001079\n#PBS -l select=1:mem=1G\n#PBS -N PBSPro_paraopt_test', worker_init='module load openmpi\nsource activate paropt')
+PBS_compute = PBSProCompute(cpus_per_node=1, walltime='1:00:00', scheduler_options='#PBS -P 12345678\n#PBS -l select=1:mem=1G\n#PBS -N PBSPro_paraopt_test', worker_init='module load openmpi\nsource activate paropt')
 
 # run on AWS (need a server to run paraopt_service, and submit experiment via paropat_sdk)
-AWS_compute = EC2Compute(instance_family='c5', instance_model='c5.2xlarge', ami='XXXXXXX')
+AWS_compute = EC2Compute(instance_family='c5', instance_model='c5.2xlarge', ami='xxxxxxxx')
 
 # run locally
 LOCAL_compute = LocalCompute(max_threads=8)
