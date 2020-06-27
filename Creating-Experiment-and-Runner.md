@@ -1,10 +1,11 @@
 There are several parts to create a Runner:
-* `command_template_string`(optional: `setup_template_string` and `finish_template_string`)
-* `compute`
-* `parameters`
-* `experiment_inst`
-* `storage`
-* `optimizer`
+* command_template_string(optional: setup_template_string and finish_template_string)
+* compute
+* parameters
+* experiment_inst
+* storage
+* optimizer
+* objective function
 
 To make this process clear, we optimize running time for an example.
 
@@ -53,4 +54,84 @@ parameters = [
         Parameter(name="myParamC", type=PARAMETER_TYPE_INT, minimum=3, maximum=5)
         ]
 ```
-Here the name should correspond to the name in command_template_String. The type of parameter is specified by `type`, and the bound of parameters are set by `minimum` and `maximum`.
+Here the `name` should correspond to the name in command_template_String. The type of parameter is specified by `type`, and the bound of parameters are set by `minimum` and `maximum`.
+
+#### experiment_inst
+Given these the components, we could create an experiment.
+```python
+experiment_inst = Experiment(
+    tool_name='test_script',
+    parameters=parameters,
+    command_template_string=command_template_string,
+    setup_template_string=setup_template_string,
+    finish_template_string=finish_template_string,
+    compute=LOCAL_compute
+)
+```
+Here we need to specify `tool_name` for helping identify the experiment. We use `LOCAL_compute` here to run locally.
+
+#### storage
+For storage, we provides examples for local storage and AWS_RDS storage:
+```python
+LOCAL_storage = RelationalDB(
+    'sqlite',
+    '',
+    '',
+    '',
+    './liteTest',
+)
+AWSRDS_storage = RelationalDB(
+    'postgresql',
+    DB_USER,
+    DB_PASSWORD,
+    DB_HOST,
+    DB_NAME
+)
+```
+For `LOCAL_storage`, the `./liteTest` is the file to store the result. For `AWSRDS_storage`, we need to set the more variable to access the database.
+
+#### optimizer
+We need to create a optimizer for this experiment. Here are some example for creating optimizers:
+```python
+bayesian_optimizer = BayesianOptimizer(
+    n_init=2,
+    n_iter=1,
+    alpha=1e-3,
+    kappa=2.5, 
+    utility='ucb', 
+    budget=None, 
+    converge_thres=None, 
+    converge_steps=None
+)
+
+# search on 2*2*2 grid
+grid_optimizer = GridSearch([2,2,2])
+
+random_optimizer = RandomSearch(n_iter=10, 
+    random_seed=None, 
+    budget=None, 
+    converge_thres=None, 
+    converge_steps=None
+)
+
+coordinate_optimizer = CoordinateSearch(n_init=1, 
+    n_iter=20, 
+    random_seed=None, 
+    budget=None, 
+    converge_thres=None, 
+    converge_steps=None
+)
+```
+
+#### Objective function and Runner
+Now we have all the components. We could create a runner:
+```python
+po = ParslRunner(
+    obj_func=getattr(paropt.runner.parsl, "timeCmd"),
+    obj_func_params={'timeout': 15},
+    optimizer=optimizer,
+    storage=storage,
+    experiment=experiment_inst,
+    logs_root_dir='./myTestLogs')
+```
+We need to specify the objective function to use by this line `obj_func=getattr(paropt.runner.parsl, "timeCmd")`. Here we select `timeCmd`, which count the time used to finish the command. We could pass parameters to objective function by `obj_func_params={'timeout': 15}. 
