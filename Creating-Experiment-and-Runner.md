@@ -129,8 +129,8 @@ Now we have all the components. We could create a runner:
 po = ParslRunner(
     obj_func=getattr(paropt.runner.parsl, "timeCmd"),
     obj_func_params={'timeout': 15},
-    optimizer=optimizer,
-    storage=storage,
+    optimizer=grid_optimizer,
+    storage=LOCAL_storage,
     experiment=experiment_inst,
     logs_root_dir='./myTestLogs')
 ```
