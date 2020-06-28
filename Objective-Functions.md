@@ -42,4 +42,5 @@ The other parts in the objective function includes running setup scripts, runnin
 TO customize an objective function, we need to create a function similar to the examples. There are several key points:
 1. the decoration `@python_app` to satisfy Parsl requirement
 2. keep the input same to example. i.e., `func(runConfig, **kwargs)`
-3. if we need to read result from scripts, one way is that let the scripts print the result to stdout and then read from stdout. some other way may include read from files.
+3. import necessary packages inside the function
+4. if we need to read result from scripts, one way is that let the scripts print the result to stdout and then read from stdout. some other way may include read from files.
