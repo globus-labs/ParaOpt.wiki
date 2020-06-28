@@ -1,8 +1,12 @@
-There are several parts to create a Runner:
-* command_template_string(optional: setup_template_string and finish_template_string)
+An experiment contains the scripts to run, the information about search space, and the resource to perform the experiment. A runner contains the experiment to run, the optimizer to use, the objective to optimize, the storage configuration, and other information to help the runner.
+
+Here are several part to create an Experiment:
+* command template string(optional: setup template string and finish template string)
 * compute
 * parameters
-* experiment_inst
+
+Here are several parts to create a Runner:
+* experiment
 * storage
 * optimizer
 * objective function
@@ -56,7 +60,7 @@ parameters = [
 ```
 Here the `name` should correspond to the name in command_template_String. The type of parameter is specified by `type`, and the bound of parameters are set by `minimum` and `maximum`.
 
-#### experiment_inst
+#### experiment
 Given these the components, we could create an experiment.
 ```python
 experiment_inst = Experiment(
