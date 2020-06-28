@@ -32,7 +32,7 @@ to manage the computing resource.
 
 For each compute type, we create a configuration in `paropt/runner/parsl/config.py`, so that we could translate the information to the format that Parsl needs.
 
-### Customizing Compute
+#### Customizing Compute
 There are two main steps for customizing cumpute.
 1. make sure the customizing compute is supported by [Parsl](https://github.com/Parsl/parsl)
 2. create a compute class in [Compute](https://github.com/globus-labs/ParaOpt/blob/Chaofeng_modification/paropt/storage/entities/compute.py) file
