@@ -1,4 +1,4 @@
-Compute contains information about the computing resource. The attributes include:
+Compute contains information about the computing resource. The basic attributes include:
 * id
 * type
 
@@ -8,7 +8,7 @@ There are different types of compute, including
 * PBSProCompute
 
 #### EC2Compute
-EC2Compute is used to run trial on AWS. It also includes
+[EC2Compute](https://github.com/globus-labs/ParaOpt/blob/121c344ee013f5a1fed3e19513bef181f6b6f227/paropt/storage/entities/compute.py#L18) is used to run trial on AWS. It also includes
 * instance_family
 * instance_model
 * ami
